@@ -3,11 +3,8 @@ import { Graph, GraphNode, PathResult } from "@/lib/dijkstra";
 import { cn } from "@/lib/utils";
 import { 
   Flame, 
-  ArrowUpCircle, 
-  DoorOpen, 
   Maximize2,
   SlidersVertical as StairsIcon,
-  MapPin,
   Compass
 } from "lucide-react";
 
@@ -17,9 +14,10 @@ interface MapCanvasProps {
   onNodeClick: (nodeId: string) => void;
   startNodeId: string | null;
   endNodeId: string | null;
+  activeStepNodeId?: string;
 }
 
-export function MapCanvas({ graph, pathResult, onNodeClick, startNodeId, endNodeId }: MapCanvasProps) {
+export function MapCanvas({ graph, pathResult, onNodeClick, startNodeId, endNodeId, activeStepNodeId }: MapCanvasProps) {
   const viewBox = "0 0 1000 800";
 
   return (
@@ -78,6 +76,7 @@ export function MapCanvas({ graph, pathResult, onNodeClick, startNodeId, endNode
           {graph.nodes.map((node) => {
             const isSelected = node.id === startNodeId || node.id === endNodeId;
             const isPathNode = pathResult?.path.includes(node.id);
+            const isActiveStep = node.id === activeStepNodeId;
             
             return (
               <g key={node.id} onClick={() => onNodeClick(node.id)} className="cursor-pointer group">
@@ -88,7 +87,8 @@ export function MapCanvas({ graph, pathResult, onNodeClick, startNodeId, endNode
                       x={node.x - 30} y={node.y - 15} width="60" height="30" rx="6"
                       className={cn("fill-card/90 stroke-slate-700 transition-all", 
                         isSelected ? "stroke-primary fill-primary/10 shadow-[0_0_15px_rgba(45,212,191,0.3)]" : "group-hover:stroke-slate-400", 
-                        isPathNode && !isSelected && "stroke-primary/40")}
+                        isPathNode && !isSelected && "stroke-primary/40",
+                        isActiveStep && "stroke-primary fill-primary/20")}
                     />
                     <text x={node.x} y={node.y + 4} textAnchor="middle" 
                       className={cn("text-[9px] font-bold tracking-tighter transition-colors select-none pointer-events-none", 
@@ -118,21 +118,21 @@ export function MapCanvas({ graph, pathResult, onNodeClick, startNodeId, endNode
                 )}
 
                 {(node.type === 'junction' || node.type === 'entrance') && (
-                  <circle cx={node.x} cy={node.y} r={isSelected ? 8 : 5}
+                  <circle cx={node.x} cy={node.y} r={isSelected || isActiveStep ? 8 : 5}
                     className={cn("transition-all duration-300", 
-                      isSelected ? "fill-primary neon-glow" : "fill-slate-700 group-hover:fill-slate-500", 
+                      isSelected || isActiveStep ? "fill-primary neon-glow" : "fill-slate-700 group-hover:fill-slate-500", 
                       isPathNode && !isSelected && "fill-primary/50")}
                   />
                 )}
                 
-                {isSelected && (
+                {(isSelected || isActiveStep) && (
                   <motion.g
                     initial={{ opacity: 0, scale: 0.5 }}
                     animate={{ opacity: 1, scale: 1 }}
                   >
                     <circle cx={node.x} cy={node.y} r="25" fill="url(#node-gradient)" />
                     <motion.circle cx={node.x} cy={node.y} r="22" fill="none" stroke="currentColor"
-                      className={node.id === startNodeId ? "text-green-400" : "text-primary"}
+                      className={isActiveStep ? "text-yellow-400" : node.id === startNodeId ? "text-green-400" : "text-primary"}
                       strokeWidth="2" strokeDasharray="4 4"
                       animate={{ rotate: 360 }}
                       transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
