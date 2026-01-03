@@ -1,118 +1,68 @@
 import { Graph, GraphNode, GraphEdge, getDistance } from './dijkstra';
 
-// Helper to create nodes easily
-const createNode = (id: string, x: number, y: number, type: GraphNode['type'], name: string): GraphNode => ({
-  id, x, y, type, name, floor: 1
+const createNode = (id: string, x: number, y: number, floor: number, type: GraphNode['type'], name: string): GraphNode => ({
+  id, x, y, floor, type, name
 });
 
-// Mock Mall Layout
-// Coordinates are roughly on a 1000x800 canvas
-
 const nodes: GraphNode[] = [
-  // Entrances
-  createNode('main_entrance', 500, 750, 'entrance', 'Main Entrance'),
-  createNode('north_entrance', 500, 50, 'entrance', 'North Entrance'),
-  createNode('east_entrance', 950, 400, 'entrance', 'East Entrance'),
-  createNode('west_entrance', 50, 400, 'entrance', 'West Entrance'),
-
-  // Central Hub
-  createNode('atrium_center', 500, 400, 'junction', 'Grand Atrium'),
+  // FLOOR 1
+  createNode('f1_main_ent', 500, 750, 1, 'entrance', 'Main Entrance'),
+  createNode('f1_west_ent', 50, 400, 1, 'entrance', 'West Entrance'),
+  createNode('f1_emer_1', 950, 700, 1, 'emergency_exit', 'Fire Exit A'),
+  createNode('f1_atrium', 500, 400, 1, 'junction', 'Lower Atrium'),
   
-  // Junctions (Corridor intersections)
-  createNode('j_south_1', 500, 600, 'junction', 'South Hallway'),
-  createNode('j_north_1', 500, 200, 'junction', 'North Hallway'),
-  createNode('j_east_1', 700, 400, 'junction', 'East Hallway'),
-  createNode('j_west_1', 300, 400, 'junction', 'West Hallway'),
+  createNode('f1_zara', 400, 600, 1, 'store', 'Zara'),
+  createNode('f1_hm', 600, 600, 1, 'store', 'H&M'),
+  createNode('f1_apple', 400, 300, 1, 'store', 'Apple Store'),
+  createNode('f1_nike', 600, 300, 1, 'store', 'Nike'),
 
-  // Stores - South Wing (Fashion)
-  createNode('store_zara', 400, 650, 'store', 'Zara'),
-  createNode('store_hm', 600, 650, 'store', 'H&M'),
-  createNode('store_nike', 400, 550, 'store', 'Nike'),
-  createNode('store_adidas', 600, 550, 'store', 'Adidas'),
+  createNode('f1_elev', 550, 450, 1, 'elevator', 'Main Elevator'),
+  createNode('f1_stairs', 450, 450, 1, 'stairs', 'Central Stairs'),
 
-  // Stores - North Wing (Tech & Home)
-  createNode('store_apple', 400, 250, 'store', 'Apple Store'),
-  createNode('store_samsung', 600, 250, 'store', 'Samsung Experience'),
-  createNode('store_bose', 400, 150, 'store', 'Bose'),
-  createNode('store_dyson', 600, 150, 'store', 'Dyson'),
-
-  // Stores - West Wing (Food Court)
-  createNode('store_mcdonalds', 150, 350, 'store', 'McDonalds'),
-  createNode('store_starbucks', 150, 450, 'store', 'Starbucks'),
-  createNode('store_subway', 250, 350, 'store', 'Subway'),
-  createNode('store_kfc', 250, 450, 'store', 'KFC'),
-
-  // Stores - East Wing (Luxury)
-  createNode('store_gucci', 850, 350, 'store', 'Gucci'),
-  createNode('store_lv', 850, 450, 'store', 'Louis Vuitton'),
-  createNode('store_rolex', 750, 350, 'store', 'Rolex'),
-  createNode('store_tiffany', 750, 450, 'store', 'Tiffany & Co.'),
+  // FLOOR 2
+  createNode('f2_atrium', 500, 400, 2, 'junction', 'Upper Atrium'),
+  createNode('f2_emer_2', 950, 100, 2, 'emergency_exit', 'Fire Exit B'),
   
-  // Services
-  createNode('restroom_south', 350, 700, 'restroom', 'Restroom (South)'),
-  createNode('elevator_center', 550, 350, 'elevator', 'Central Elevator'),
+  createNode('f2_gucci', 400, 600, 2, 'store', 'Gucci'),
+  createNode('f2_lv', 600, 600, 2, 'store', 'Louis Vuitton'),
+  createNode('f2_food', 200, 400, 2, 'store', 'Food Court'),
+  createNode('f2_cinema', 800, 400, 2, 'store', 'Grand Cinema'),
+
+  createNode('f2_elev', 550, 450, 2, 'elevator', 'Main Elevator'),
+  createNode('f2_stairs', 450, 450, 2, 'stairs', 'Central Stairs'),
 ];
 
-// Helper to connect nodes
-const createEdge = (source: string, target: string): GraphEdge => {
+const createEdge = (source: string, target: string, type: GraphEdge['type'] = 'walking'): GraphEdge => {
   const nodeA = nodes.find(n => n.id === source);
   const nodeB = nodes.find(n => n.id === target);
-  
-  if (!nodeA || !nodeB) {
-    console.error(`Missing node for edge: ${source} -> ${target}`);
-    return { source, target, weight: Infinity };
-  }
-  
-  return {
-    source,
-    target,
-    weight: getDistance(nodeA, nodeB)
-  };
+  if (!nodeA || !nodeB) return { source, target, weight: Infinity };
+  return { source, target, type, weight: getDistance(nodeA, nodeB) };
 };
 
 const edges: GraphEdge[] = [
-  // Backbone (Junctions to Entrances/Hub)
-  createEdge('main_entrance', 'j_south_1'),
-  createEdge('j_south_1', 'atrium_center'),
-  createEdge('north_entrance', 'j_north_1'),
-  createEdge('j_north_1', 'atrium_center'),
-  createEdge('west_entrance', 'j_west_1'),
-  createEdge('j_west_1', 'atrium_center'),
-  createEdge('east_entrance', 'j_east_1'),
-  createEdge('j_east_1', 'atrium_center'),
+  // F1
+  createEdge('f1_main_ent', 'f1_atrium'),
+  createEdge('f1_west_ent', 'f1_atrium'),
+  createEdge('f1_atrium', 'f1_zara'),
+  createEdge('f1_atrium', 'f1_hm'),
+  createEdge('f1_atrium', 'f1_apple'),
+  createEdge('f1_atrium', 'f1_nike'),
+  createEdge('f1_atrium', 'f1_elev'),
+  createEdge('f1_atrium', 'f1_stairs'),
+  createEdge('f1_zara', 'f1_emer_1'),
 
-  // Connecting Stores to Corridors
-  
-  // South Wing
-  createEdge('store_zara', 'j_south_1'),
-  createEdge('store_hm', 'j_south_1'),
-  createEdge('store_nike', 'j_south_1'),
-  createEdge('store_adidas', 'j_south_1'),
-  createEdge('restroom_south', 'j_south_1'),
+  // F2
+  createEdge('f2_atrium', 'f2_gucci'),
+  createEdge('f2_atrium', 'f2_lv'),
+  createEdge('f2_atrium', 'f2_food'),
+  createEdge('f2_atrium', 'f2_cinema'),
+  createEdge('f2_atrium', 'f2_elev'),
+  createEdge('f2_atrium', 'f2_stairs'),
+  createEdge('f2_cinema', 'f2_emer_2'),
 
-  // North Wing
-  createEdge('store_apple', 'j_north_1'),
-  createEdge('store_samsung', 'j_north_1'),
-  createEdge('store_bose', 'j_north_1'),
-  createEdge('store_dyson', 'j_north_1'),
-
-  // West Wing
-  createEdge('store_mcdonalds', 'j_west_1'),
-  createEdge('store_starbucks', 'j_west_1'),
-  createEdge('store_subway', 'j_west_1'),
-  createEdge('store_kfc', 'j_west_1'),
-
-  // East Wing
-  createEdge('store_gucci', 'j_east_1'),
-  createEdge('store_lv', 'j_east_1'),
-  createEdge('store_rolex', 'j_east_1'),
-  createEdge('store_tiffany', 'j_east_1'),
-  
-  // Services
-  createEdge('elevator_center', 'atrium_center'),
+  // Inter-floor
+  createEdge('f1_elev', 'f2_elev', 'elevator'),
+  createEdge('f1_stairs', 'f2_stairs', 'stairs'),
 ];
 
-export const mallGraph: Graph = {
-  nodes,
-  edges
-};
+export const mallGraph: Graph = { nodes, edges };
