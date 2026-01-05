@@ -88,6 +88,7 @@ export default function Home() {
                     <TabsList className="bg-card/80 backdrop-blur border border-white/10">
                       <TabsTrigger value="1" className="text-xs">Level 1</TabsTrigger>
                       <TabsTrigger value="2" className="text-xs">Level 2</TabsTrigger>
+                      <TabsTrigger value="3" className="text-xs">Level 3</TabsTrigger>
                     </TabsList>
                  </Tabs>
 

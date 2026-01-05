@@ -5,64 +5,60 @@ const createNode = (id: string, x: number, y: number, floor: number, type: Graph
 });
 
 const nodes: GraphNode[] = [
-  // FLOOR 1 - CORE INTERSECTIONS (NODES)
-  createNode('f1_j_north', 500, 150, 1, 'junction', 'North Wing Junction'),
-  createNode('f1_j_south', 500, 650, 1, 'junction', 'South Wing Junction'),
-  createNode('f1_j_east', 750, 400, 1, 'junction', 'East Wing Junction'),
-  createNode('f1_j_west', 250, 400, 1, 'junction', 'West Wing Junction'),
-  createNode('f1_atrium', 500, 400, 1, 'junction', 'Lower Atrium'),
-
-  // FLOOR 1 - STORES
-  createNode('f1_apple', 350, 150, 1, 'store', 'Apple Store'),
-  createNode('f1_samsung', 650, 150, 1, 'store', 'Samsung'),
-  createNode('f1_microsoft', 250, 150, 1, 'store', 'Microsoft'),
-  createNode('f1_sony', 350, 250, 1, 'store', 'Sony'),
-  createNode('f1_bose', 650, 250, 1, 'store', 'Bose'),
-  createNode('f1_dell', 750, 150, 1, 'store', 'Dell'),
-
-  createNode('f1_zara', 350, 650, 1, 'store', 'Zara'),
-  createNode('f1_hm', 650, 650, 1, 'store', 'H&M'),
-  createNode('f1_nike', 350, 550, 1, 'store', 'Nike'),
-  createNode('f1_adidas', 650, 550, 1, 'store', 'Adidas'),
-  createNode('f1_uniglo', 250, 650, 1, 'store', 'Uniqlo'),
-  createNode('f1_gap', 750, 650, 1, 'store', 'Gap'),
-
-  // FLOOR 1 - ENTRANCES & SERVICES
-  createNode('f1_north_ent', 500, 50, 1, 'entrance', 'North Entrance'),
-  createNode('f1_main_ent', 500, 750, 1, 'entrance', 'Main Entrance'),
-  createNode('f1_elev', 550, 410, 1, 'elevator', 'Central Elevator'),
-  createNode('f1_stairs', 450, 410, 1, 'stairs', 'Grand Stairs'),
-  createNode('f1_restroom_1', 800, 400, 1, 'restroom', 'Restrooms L1'),
-  createNode('f1_emer_1', 950, 700, 1, 'emergency_exit', 'Fire Exit A'),
-  createNode('f1_emer_2', 50, 50, 1, 'emergency_exit', 'Fire Exit B'),
-
-  // FLOOR 2 - CORE INTERSECTIONS
-  createNode('f2_atrium', 500, 400, 2, 'junction', 'Upper Atrium'),
-  createNode('f2_j_luxury', 500, 250, 2, 'junction', 'Luxury Hall'),
-  createNode('f2_j_ent', 850, 400, 2, 'junction', 'Entertainment Hub'),
-  createNode('f2_j_food', 150, 400, 2, 'junction', 'Dining Plaza'),
-
-  // FLOOR 2 - STORES
-  createNode('f2_gucci', 300, 250, 2, 'store', 'Gucci'),
-  createNode('f2_lv', 700, 250, 2, 'store', 'Louis Vuitton'),
-  createNode('f2_prada', 300, 150, 2, 'store', 'Prada'),
-  createNode('f2_rolex', 700, 150, 2, 'store', 'Rolex'),
-  createNode('f2_hermes', 400, 150, 2, 'store', 'Hermès'),
-  createNode('f2_cartier', 600, 150, 2, 'store', 'Cartier'),
-
-  createNode('f2_cinema', 850, 300, 2, 'store', 'Grand Cinema'),
-  createNode('f2_arcade', 850, 500, 2, 'store', 'Cyber Arcade'),
-  createNode('f2_lego', 750, 400, 2, 'store', 'LEGO Store'),
-  createNode('f2_food', 250, 400, 2, 'store', 'Food Court'),
-  createNode('f2_starbucks', 150, 500, 2, 'store', 'Starbucks'),
-  createNode('f2_shake', 150, 300, 2, 'store', 'Shake Shack'),
+  // FLOOR 1 (Based on image 1)
+  createNode('f1_j_center', 500, 400, 1, 'junction', 'Central Atrium'),
+  createNode('f1_j_west', 200, 400, 1, 'junction', 'West Wing'),
+  createNode('f1_j_east', 800, 400, 1, 'junction', 'East Wing'),
   
-  // FLOOR 2 - SERVICES
-  createNode('f2_elev', 550, 410, 2, 'elevator', 'Central Elevator'),
-  createNode('f2_stairs', 450, 410, 2, 'stairs', 'Grand Stairs'),
-  createNode('f2_restroom_2', 500, 600, 2, 'restroom', 'Restrooms L2'),
-  createNode('f2_emer_3', 950, 50, 2, 'emergency_exit', 'Fire Exit C'),
-  createNode('f2_emer_4', 50, 750, 2, 'emergency_exit', 'Fire Exit D'),
+  createNode('f1_nike', 100, 500, 1, 'store', 'Nike'),
+  createNode('f1_adidas', 150, 600, 1, 'store', 'Adidas'),
+  createNode('f1_puma', 200, 200, 1, 'store', 'Puma'),
+  createNode('f1_reebok', 150, 200, 1, 'store', 'Reebok'),
+  createNode('f1_starbucks', 550, 450, 1, 'store', 'Starbucks'),
+  createNode('f1_tim_hortons', 600, 550, 1, 'store', 'Tim Hortons'),
+  createNode('f1_loyal_world', 900, 400, 1, 'store', 'Loyal World Supermarket'),
+  createNode('f1_pantaloons', 900, 650, 1, 'store', 'Pantaloons'),
+  createNode('f1_rare_rabbit', 80, 350, 1, 'store', 'Rare Rabbit'),
+  
+  createNode('f1_elev', 500, 420, 1, 'elevator', 'Main Elevator'),
+  createNode('f1_stairs', 480, 420, 1, 'stairs', 'Escalators'),
+  createNode('f1_concierge', 120, 420, 1, 'junction', 'Concierge Desk'),
+
+  // FLOOR 2 (Based on image 2)
+  createNode('f2_j_center', 500, 400, 2, 'junction', 'Level 2 Atrium'),
+  createNode('f2_j_west', 200, 400, 2, 'junction', 'Lifestyle Wing'),
+  createNode('f2_j_east', 850, 400, 2, 'junction', 'Electronics Hub'),
+
+  createNode('f2_home_center', 150, 250, 2, 'store', 'Home Center'),
+  createNode('f2_lifestyle', 100, 500, 2, 'store', 'Lifestyle'),
+  createNode('f2_hm', 200, 650, 2, 'store', 'H&M'),
+  createNode('f2_samsung', 250, 450, 2, 'store', 'Samsung'),
+  createNode('f2_reliance_digital', 900, 350, 2, 'store', 'Reliance Digital'),
+  createNode('f2_croma', 900, 500, 2, 'store', 'Croma'),
+  createNode('f2_crossword', 750, 400, 2, 'store', 'Crossword'),
+  createNode('f2_starbucks', 550, 450, 2, 'store', 'Starbucks'),
+
+  createNode('f2_elev', 500, 420, 2, 'elevator', 'Main Elevator'),
+  createNode('f2_stairs', 480, 420, 2, 'stairs', 'Escalators'),
+
+  // FLOOR 3 (Based on image 3)
+  createNode('f3_j_center', 500, 400, 3, 'junction', 'Entertainment Level Atrium'),
+  createNode('f3_j_west', 200, 400, 3, 'junction', 'Cinema Hall'),
+  createNode('f3_j_east', 800, 400, 3, 'junction', 'Gaming Zone'),
+
+  createNode('f3_inox', 150, 400, 3, 'store', 'INOX Megaplex'),
+  createNode('f3_timezone', 900, 300, 3, 'store', 'Timezone'),
+  createNode('f3_fun_city', 900, 450, 3, 'store', 'Fun City'),
+  createNode('f3_hamleys', 900, 600, 3, 'store', 'Hamleys'),
+  createNode('f3_kfc', 300, 400, 3, 'store', 'KFC'),
+  createNode('f3_mcdonalds', 300, 500, 3, 'store', 'McDonalds'),
+  createNode('f3_pizza_express', 500, 650, 3, 'store', 'Pizza Express'),
+  createNode('f3_subway', 700, 450, 3, 'store', 'Subway'),
+  createNode('f3_popeyes', 750, 600, 3, 'store', 'Popeyes'),
+
+  createNode('f3_elev', 500, 420, 3, 'elevator', 'Main Elevator'),
+  createNode('f3_stairs', 480, 420, 3, 'stairs', 'Escalators'),
+  createNode('f3_concierge', 650, 400, 3, 'junction', 'Concierge Desk'),
 ];
 
 const createEdge = (source: string, target: string, type: GraphEdge['type'] = 'walking'): GraphEdge => {
@@ -73,70 +69,57 @@ const createEdge = (source: string, target: string, type: GraphEdge['type'] = 'w
 };
 
 const edges: GraphEdge[] = [
-  // F1 CORE SKELETON (Intersections)
-  createEdge('f1_north_ent', 'f1_j_north'),
-  createEdge('f1_j_north', 'f1_atrium'),
-  createEdge('f1_main_ent', 'f1_j_south'),
-  createEdge('f1_j_south', 'f1_atrium'),
-  createEdge('f1_j_west', 'f1_atrium'),
-  createEdge('f1_j_east', 'f1_atrium'),
+  // F1 Connections
+  createEdge('f1_j_center', 'f1_j_west'),
+  createEdge('f1_j_center', 'f1_j_east'),
+  createEdge('f1_j_west', 'f1_nike'),
+  createEdge('f1_j_west', 'f1_adidas'),
+  createEdge('f1_j_west', 'f1_puma'),
+  createEdge('f1_j_west', 'f1_reebok'),
+  createEdge('f1_j_west', 'f1_rare_rabbit'),
+  createEdge('f1_j_west', 'f1_concierge'),
+  createEdge('f1_j_center', 'f1_starbucks'),
+  createEdge('f1_j_center', 'f1_tim_hortons'),
+  createEdge('f1_j_east', 'f1_loyal_world'),
+  createEdge('f1_j_east', 'f1_pantaloons'),
+  createEdge('f1_j_center', 'f1_elev'),
+  createEdge('f1_j_center', 'f1_stairs'),
 
-  // F1 NORTH WING BRANCHES
-  createEdge('f1_j_north', 'f1_apple'),
-  createEdge('f1_j_north', 'f1_samsung'),
-  createEdge('f1_j_north', 'f1_microsoft'),
-  createEdge('f1_j_north', 'f1_sony'),
-  createEdge('f1_j_north', 'f1_bose'),
-  createEdge('f1_j_north', 'f1_dell'),
-  createEdge('f1_apple', 'f1_emer_2'),
+  // F2 Connections
+  createEdge('f2_j_center', 'f2_j_west'),
+  createEdge('f2_j_center', 'f2_j_east'),
+  createEdge('f2_j_west', 'f2_home_center'),
+  createEdge('f2_j_west', 'f2_lifestyle'),
+  createEdge('f2_j_west', 'f2_hm'),
+  createEdge('f2_j_west', 'f2_samsung'),
+  createEdge('f2_j_east', 'f2_reliance_digital'),
+  createEdge('f2_j_east', 'f2_croma'),
+  createEdge('f2_j_east', 'f2_crossword'),
+  createEdge('f2_j_center', 'f2_starbucks'),
+  createEdge('f2_j_center', 'f2_elev'),
+  createEdge('f2_j_center', 'f2_stairs'),
 
-  // F1 SOUTH WING BRANCHES
-  createEdge('f1_j_south', 'f1_zara'),
-  createEdge('f1_j_south', 'f1_hm'),
-  createEdge('f1_j_south', 'f1_nike'),
-  createEdge('f1_j_south', 'f1_adidas'),
-  createEdge('f1_j_south', 'f1_uniglo'),
-  createEdge('f1_j_south', 'f1_gap'),
-  createEdge('f1_zara', 'f1_emer_1'),
+  // F3 Connections
+  createEdge('f3_j_center', 'f3_j_west'),
+  createEdge('f3_j_center', 'f3_j_east'),
+  createEdge('f3_j_west', 'f3_inox'),
+  createEdge('f3_j_west', 'f3_kfc'),
+  createEdge('f3_j_west', 'f3_mcdonalds'),
+  createEdge('f3_j_center', 'f3_pizza_express'),
+  createEdge('f3_j_east', 'f3_timezone'),
+  createEdge('f3_j_east', 'f3_fun_city'),
+  createEdge('f3_j_east', 'f3_hamleys'),
+  createEdge('f3_j_east', 'f3_subway'),
+  createEdge('f3_j_east', 'f3_popeyes'),
+  createEdge('f3_j_east', 'f3_concierge'),
+  createEdge('f3_j_center', 'f3_elev'),
+  createEdge('f3_j_center', 'f3_stairs'),
 
-  // F1 SERVICE CONNECTIONS
-  createEdge('f1_atrium', 'f1_elev'),
-  createEdge('f1_atrium', 'f1_stairs'),
-  createEdge('f1_atrium', 'f1_restroom_1'),
-
-  // F2 CORE SKELETON
-  createEdge('f2_atrium', 'f2_j_luxury'),
-  createEdge('f2_atrium', 'f2_j_ent'),
-  createEdge('f2_atrium', 'f2_j_food'),
-
-  // F2 LUXURY BRANCHES
-  createEdge('f2_j_luxury', 'f2_gucci'),
-  createEdge('f2_j_luxury', 'f2_lv'),
-  createEdge('f2_j_luxury', 'f2_prada'),
-  createEdge('f2_j_luxury', 'f2_rolex'),
-  createEdge('f2_j_luxury', 'f2_hermes'),
-  createEdge('f2_j_luxury', 'f2_cartier'),
-
-  // F2 ENTERTAINMENT BRANCHES
-  createEdge('f2_j_ent', 'f2_cinema'),
-  createEdge('f2_j_ent', 'f2_arcade'),
-  createEdge('f2_j_ent', 'f2_lego'),
-  createEdge('f2_cinema', 'f2_emer_3'),
-
-  // F2 DINING BRANCHES
-  createEdge('f2_j_food', 'f2_food'),
-  createEdge('f2_j_food', 'f2_starbucks'),
-  createEdge('f2_j_food', 'f2_shake'),
-  createEdge('f2_food', 'f2_emer_4'),
-
-  // F2 SERVICE CONNECTIONS
-  createEdge('f2_atrium', 'f2_elev'),
-  createEdge('f2_atrium', 'f2_stairs'),
-  createEdge('f2_atrium', 'f2_restroom_2'),
-
-  // VERTICAL CONNECTORS
+  // Vertical Connections
   createEdge('f1_elev', 'f2_elev', 'elevator'),
+  createEdge('f2_elev', 'f3_elev', 'elevator'),
   createEdge('f1_stairs', 'f2_stairs', 'stairs'),
+  createEdge('f2_stairs', 'f3_stairs', 'stairs'),
 ];
 
 export const mallGraph: Graph = { nodes, edges };
