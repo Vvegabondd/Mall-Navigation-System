@@ -5,25 +5,23 @@ const createNode = (id: string, x: number, y: number, floor: number, type: Graph
 });
 
 const nodes: GraphNode[] = [
-  // FLOOR 1 (Ground Floor - Image 1)
+  // FLOOR 1 (Ground Floor)
   createNode('f1_j_center', 500, 400, 1, 'junction', 'Central Atrium'),
-  createNode('f1_j_west_1', 300, 400, 1, 'junction', 'West Corridor'),
-  createNode('f1_j_east_1', 700, 400, 1, 'junction', 'East Corridor'),
+  createNode('f1_j_west_main', 300, 400, 1, 'junction', 'West Corridor'),
+  createNode('f1_j_east_main', 700, 400, 1, 'junction', 'East Corridor'),
+  createNode('f1_j_north_main', 500, 200, 1, 'junction', 'North Corridor'),
+  createNode('f1_j_south_main', 500, 600, 1, 'junction', 'South Corridor'),
   
-  // F1 Stores Left
+  // F1 Stores
   createNode('f1_rare_rabbit', 100, 320, 1, 'store', 'Rare Rabbit'),
   createNode('f1_nike', 100, 500, 1, 'store', 'Nike'),
   createNode('f1_adidas', 150, 600, 1, 'store', 'Adidas'),
   createNode('f1_puma', 220, 320, 1, 'store', 'Puma'),
   createNode('f1_skechers', 180, 320, 1, 'store', 'Skechers'),
   createNode('f1_asics', 260, 320, 1, 'store', 'Asics'),
-  
-  // F1 Inner Circle
   createNode('f1_starbucks', 550, 450, 1, 'store', 'Starbucks'),
   createNode('f1_tim_hortons', 600, 550, 1, 'store', 'Tim Hortons'),
   createNode('f1_costa', 300, 380, 1, 'store', 'Costa Coffee'),
-  
-  // F1 Right
   createNode('f1_loyal_world', 900, 400, 1, 'store', 'Loyal World Supermarket'),
   createNode('f1_pantaloons', 900, 650, 1, 'store', 'Pantaloons'),
   createNode('f1_van_heusen', 820, 350, 1, 'store', 'Van Heusen'),
@@ -36,8 +34,10 @@ const nodes: GraphNode[] = [
   createNode('f1_escalator', 480, 420, 1, 'stairs', 'Escalator Up'),
   createNode('f1_elev', 520, 420, 1, 'elevator', 'Lift'),
 
-  // FLOOR 2 (Image 2)
+  // FLOOR 2
   createNode('f2_j_center', 500, 400, 2, 'junction', 'Level 2 Hub'),
+  createNode('f2_j_west', 300, 400, 2, 'junction', 'West Hall'),
+  createNode('f2_j_east', 700, 400, 2, 'junction', 'East Hall'),
   
   // F2 Stores
   createNode('f2_home_center', 150, 250, 2, 'store', 'Home Center'),
@@ -56,8 +56,10 @@ const nodes: GraphNode[] = [
   createNode('f2_stairs', 480, 420, 2, 'stairs', 'Escalators'),
   createNode('f2_elev', 520, 420, 2, 'elevator', 'Lift'),
 
-  // FLOOR 3 (Image 3)
+  // FLOOR 3
   createNode('f3_j_center', 500, 400, 3, 'junction', 'Entertainment Hub'),
+  createNode('f3_j_food', 400, 550, 3, 'junction', 'Food Court Junction'),
+  createNode('f3_j_gaming', 700, 400, 3, 'junction', 'Gaming Corridor'),
   
   // F3 Stores
   createNode('f3_inox', 150, 400, 3, 'store', 'INOX Megaplex'),
@@ -87,42 +89,84 @@ const createEdge = (source: string, target: string, type: GraphEdge['type'] = 'w
 };
 
 const edges: GraphEdge[] = [
-  // F1
-  createEdge('f1_j_center', 'f1_j_west_1'),
-  createEdge('f1_j_center', 'f1_j_east_1'),
-  createEdge('f1_j_west_1', 'f1_nike'),
-  createEdge('f1_j_west_1', 'f1_adidas'),
-  createEdge('f1_j_west_1', 'f1_rare_rabbit'),
-  createEdge('f1_j_west_1', 'f1_puma'),
-  createEdge('f1_j_center', 'f1_starbucks'),
-  createEdge('f1_j_east_1', 'f1_loyal_world'),
-  createEdge('f1_j_east_1', 'f1_pantaloons'),
+  // F1 SKELETON
+  createEdge('f1_j_center', 'f1_j_west_main'),
+  createEdge('f1_j_center', 'f1_j_east_main'),
+  createEdge('f1_j_center', 'f1_j_north_main'),
+  createEdge('f1_j_center', 'f1_j_south_main'),
   createEdge('f1_j_center', 'f1_escalator'),
   createEdge('f1_j_center', 'f1_elev'),
-  createEdge('f1_nike', 'f1_emer_1'),
-  createEdge('f1_j_west_1', 'f1_washroom_1'),
+  createEdge('f1_j_center', 'f1_starbucks'),
 
-  // F2
-  createEdge('f2_j_center', 'f2_home_center'),
-  createEdge('f2_j_center', 'f2_lifestyle'),
-  createEdge('f2_j_center', 'f2_hm'),
-  createEdge('f2_j_center', 'f2_reliance_digital'),
-  createEdge('f2_j_center', 'f2_croma'),
+  // F1 WEST WING
+  createEdge('f1_j_west_main', 'f1_rare_rabbit'),
+  createEdge('f1_j_west_main', 'f1_nike'),
+  createEdge('f1_j_west_main', 'f1_puma'),
+  createEdge('f1_j_west_main', 'f1_skechers'),
+  createEdge('f1_j_west_main', 'f1_asics'),
+  createEdge('f1_j_west_main', 'f1_costa'),
+  createEdge('f1_j_west_main', 'f1_emer_1'),
+  createEdge('f1_j_west_main', 'f1_washroom_1'),
+
+  // F1 EAST WING
+  createEdge('f1_j_east_main', 'f1_loyal_world'),
+  createEdge('f1_j_east_main', 'f1_pantaloons'),
+  createEdge('f1_j_east_main', 'f1_van_heusen'),
+  createEdge('f1_j_east_main', 'f1_tim_hortons'),
+  createEdge('f1_j_east_main', 'f1_emer_2'),
+  createEdge('f1_j_east_main', 'f1_washroom_2'),
+
+  // F1 SOUTH WING
+  createEdge('f1_j_south_main', 'f1_adidas'),
+  createEdge('f1_j_south_main', 'f1_washroom_1'),
+  createEdge('f1_j_south_main', 'f1_washroom_2'),
+
+  // F2 SKELETON
+  createEdge('f2_j_center', 'f2_j_west'),
+  createEdge('f2_j_center', 'f2_j_east'),
   createEdge('f2_j_center', 'f2_stairs'),
   createEdge('f2_j_center', 'f2_elev'),
-  createEdge('f2_home_center', 'f2_emer_1'),
+  createEdge('f2_j_center', 'f2_starbucks'),
 
-  // F3
+  // F2 WEST
+  createEdge('f2_j_west', 'f2_home_center'),
+  createEdge('f2_j_west', 'f2_lifestyle'),
+  createEdge('f2_j_west', 'f2_hm'),
+  createEdge('f2_j_west', 'f2_samsung'),
+  createEdge('f2_j_west', 'f2_emer_1'),
+  createEdge('f2_j_west', 'f2_washroom_1'),
+
+  // F2 EAST
+  createEdge('f2_j_east', 'f2_reliance_digital'),
+  createEdge('f2_j_east', 'f2_croma'),
+  createEdge('f2_j_east', 'f2_crossword'),
+  createEdge('f2_j_east', 'f2_max'),
+  createEdge('f2_j_east', 'f2_biba'),
+
+  // F3 SKELETON
+  createEdge('f3_j_center', 'f3_j_food'),
+  createEdge('f3_j_center', 'f3_j_gaming'),
   createEdge('f3_j_center', 'f3_inox'),
-  createEdge('f3_j_center', 'f3_timezone'),
-  createEdge('f3_j_center', 'f3_fun_city'),
-  createEdge('f3_j_center', 'f3_kfc'),
-  createEdge('f3_j_center', 'f3_pizza_express'),
   createEdge('f3_j_center', 'f3_stairs'),
   createEdge('f3_j_center', 'f3_elev'),
-  createEdge('f3_timezone', 'f3_emer_1'),
+  createEdge('f3_j_center', 'f3_washroom_1'),
 
-  // Vertical
+  // F3 FOOD
+  createEdge('f3_j_food', 'f3_kfc'),
+  createEdge('f3_j_food', 'f3_mcdonalds'),
+  createEdge('f3_j_food', 'f3_pizza_express'),
+  createEdge('f3_j_food', 'f3_nandos'),
+  createEdge('f3_j_food', 'f3_chilis'),
+  createEdge('f3_j_food', 'f3_subway'),
+
+  // F3 GAMING
+  createEdge('f3_j_gaming', 'f3_timezone'),
+  createEdge('f3_j_gaming', 'f3_fun_city'),
+  createEdge('f3_j_gaming', 'f3_hamleys'),
+  createEdge('f3_j_gaming', 'f3_popeyes'),
+  createEdge('f3_j_gaming', 'f3_emer_1'),
+
+  // VERTICAL
   createEdge('f1_escalator', 'f2_stairs', 'stairs'),
   createEdge('f2_stairs', 'f3_stairs', 'stairs'),
   createEdge('f1_elev', 'f2_elev', 'elevator'),
