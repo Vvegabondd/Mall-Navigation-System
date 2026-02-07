@@ -5,12 +5,22 @@ const createNode = (id: string, x: number, y: number, floor: number, type: Graph
 });
 
 const nodes: GraphNode[] = [
-  // FLOOR 1 - CORE INTERSECTIONS (NODES)
-  createNode('f1_j_north', 500, 150, 1, 'junction', 'North Wing Junction'),
-  createNode('f1_j_south', 500, 650, 1, 'junction', 'South Wing Junction'),
-  createNode('f1_j_east', 750, 400, 1, 'junction', 'East Wing Junction'),
-  createNode('f1_j_west', 250, 400, 1, 'junction', 'West Wing Junction'),
-  createNode('f1_atrium', 500, 400, 1, 'junction', 'Lower Atrium'),
+  // FLOOR 1 - DETAILED JUNCTION NETWORK
+  createNode('f1_j_north_outer', 500, 50, 1, 'junction', 'North Perimeter'),
+  createNode('f1_j_north_inner', 500, 150, 1, 'junction', 'North Hallway'),
+  createNode('f1_j_south_outer', 500, 750, 1, 'junction', 'South Perimeter'),
+  createNode('f1_j_south_inner', 500, 650, 1, 'junction', 'South Hallway'),
+  createNode('f1_j_west_outer', 50, 400, 1, 'junction', 'West Perimeter'),
+  createNode('f1_j_west_inner', 250, 400, 1, 'junction', 'West Hallway'),
+  createNode('f1_j_east_outer', 950, 400, 1, 'junction', 'East Perimeter'),
+  createNode('f1_j_east_inner', 750, 400, 1, 'junction', 'East Hallway'),
+  createNode('f1_atrium', 500, 400, 1, 'junction', 'Central Atrium'),
+
+  // Sub-junctions for better granularity
+  createNode('f1_j_nw', 350, 250, 1, 'junction', 'North-West Corridor'),
+  createNode('f1_j_ne', 650, 250, 1, 'junction', 'North-East Corridor'),
+  createNode('f1_j_sw', 350, 550, 1, 'junction', 'South-West Corridor'),
+  createNode('f1_j_se', 650, 550, 1, 'junction', 'South-East Corridor'),
 
   // FLOOR 1 - STORES
   createNode('f1_apple', 350, 150, 1, 'store', 'Apple Store'),
@@ -36,11 +46,14 @@ const nodes: GraphNode[] = [
   createNode('f1_emer_1', 950, 700, 1, 'emergency_exit', 'Fire Exit A'),
   createNode('f1_emer_2', 50, 50, 1, 'emergency_exit', 'Fire Exit B'),
 
-  // FLOOR 2 - CORE INTERSECTIONS
+  // FLOOR 2 - DETAILED JUNCTION NETWORK
   createNode('f2_atrium', 500, 400, 2, 'junction', 'Upper Atrium'),
-  createNode('f2_j_luxury', 500, 250, 2, 'junction', 'Luxury Hall'),
-  createNode('f2_j_ent', 850, 400, 2, 'junction', 'Entertainment Hub'),
-  createNode('f2_j_food', 150, 400, 2, 'junction', 'Dining Plaza'),
+  createNode('f2_j_luxury_main', 500, 250, 2, 'junction', 'Luxury Central'),
+  createNode('f2_j_luxury_west', 350, 250, 2, 'junction', 'Luxury West'),
+  createNode('f2_j_luxury_east', 650, 250, 2, 'junction', 'Luxury East'),
+  createNode('f2_j_ent_main', 850, 400, 2, 'junction', 'Entertainment Hub'),
+  createNode('f2_j_food_main', 150, 400, 2, 'junction', 'Dining Plaza'),
+  createNode('f2_j_services', 500, 550, 2, 'junction', 'Service Corridor'),
 
   // FLOOR 2 - STORES
   createNode('f2_gucci', 300, 250, 2, 'store', 'Gucci'),
@@ -73,68 +86,77 @@ const createEdge = (source: string, target: string, type: GraphEdge['type'] = 'w
 };
 
 const edges: GraphEdge[] = [
-  // F1 CORE SKELETON (Intersections)
-  createEdge('f1_north_ent', 'f1_j_north'),
-  createEdge('f1_j_north', 'f1_atrium'),
-  createEdge('f1_main_ent', 'f1_j_south'),
-  createEdge('f1_j_south', 'f1_atrium'),
-  createEdge('f1_j_west', 'f1_atrium'),
-  createEdge('f1_j_east', 'f1_atrium'),
+  // F1 SKELETON (Intersections Only)
+  createEdge('f1_north_ent', 'f1_j_north_outer'),
+  createEdge('f1_j_north_outer', 'f1_j_north_inner'),
+  createEdge('f1_j_north_inner', 'f1_atrium'),
+  
+  createEdge('f1_main_ent', 'f1_j_south_outer'),
+  createEdge('f1_j_south_outer', 'f1_j_south_inner'),
+  createEdge('f1_j_south_inner', 'f1_atrium'),
+  
+  createEdge('f1_j_west_outer', 'f1_j_west_inner'),
+  createEdge('f1_j_west_inner', 'f1_atrium'),
+  
+  createEdge('f1_j_east_outer', 'f1_j_east_inner'),
+  createEdge('f1_j_east_inner', 'f1_atrium'),
 
-  // F1 NORTH WING BRANCHES
-  createEdge('f1_j_north', 'f1_apple'),
-  createEdge('f1_j_north', 'f1_samsung'),
-  createEdge('f1_j_north', 'f1_microsoft'),
-  createEdge('f1_j_north', 'f1_sony'),
-  createEdge('f1_j_north', 'f1_bose'),
-  createEdge('f1_j_north', 'f1_dell'),
-  createEdge('f1_apple', 'f1_emer_2'),
+  // F1 Cross-links (Creating real nodes at every intersection)
+  createEdge('f1_j_north_inner', 'f1_j_nw'),
+  createEdge('f1_j_north_inner', 'f1_j_ne'),
+  createEdge('f1_j_south_inner', 'f1_j_sw'),
+  createEdge('f1_j_south_inner', 'f1_j_se'),
+  createEdge('f1_j_nw', 'f1_j_west_inner'),
+  createEdge('f1_j_ne', 'f1_j_east_inner'),
+  createEdge('f1_j_sw', 'f1_j_west_inner'),
+  createEdge('f1_j_se', 'f1_j_east_inner'),
 
-  // F1 SOUTH WING BRANCHES
-  createEdge('f1_j_south', 'f1_zara'),
-  createEdge('f1_j_south', 'f1_hm'),
-  createEdge('f1_j_south', 'f1_nike'),
-  createEdge('f1_j_south', 'f1_adidas'),
-  createEdge('f1_j_south', 'f1_uniglo'),
-  createEdge('f1_j_south', 'f1_gap'),
-  createEdge('f1_zara', 'f1_emer_1'),
+  // F1 Store connections to nearest intersection nodes
+  createEdge('f1_j_nw', 'f1_apple'),
+  createEdge('f1_j_nw', 'f1_sony'),
+  createEdge('f1_j_nw', 'f1_microsoft'),
+  createEdge('f1_j_ne', 'f1_samsung'),
+  createEdge('f1_j_ne', 'f1_bose'),
+  createEdge('f1_j_ne', 'f1_dell'),
+  
+  createEdge('f1_j_sw', 'f1_zara'),
+  createEdge('f1_j_sw', 'f1_nike'),
+  createEdge('f1_j_sw', 'f1_uniglo'),
+  createEdge('f1_j_se', 'f1_hm'),
+  createEdge('f1_j_se', 'f1_adidas'),
+  createEdge('f1_j_se', 'f1_gap'),
 
-  // F1 SERVICE CONNECTIONS
   createEdge('f1_atrium', 'f1_elev'),
   createEdge('f1_atrium', 'f1_stairs'),
   createEdge('f1_atrium', 'f1_restroom_1'),
 
-  // F2 CORE SKELETON
-  createEdge('f2_atrium', 'f2_j_luxury'),
-  createEdge('f2_atrium', 'f2_j_ent'),
-  createEdge('f2_atrium', 'f2_j_food'),
+  // F2 SKELETON
+  createEdge('f2_atrium', 'f2_j_luxury_main'),
+  createEdge('f2_atrium', 'f2_j_ent_main'),
+  createEdge('f2_atrium', 'f2_j_food_main'),
+  createEdge('f2_atrium', 'f2_j_services'),
 
-  // F2 LUXURY BRANCHES
-  createEdge('f2_j_luxury', 'f2_gucci'),
-  createEdge('f2_j_luxury', 'f2_lv'),
-  createEdge('f2_j_luxury', 'f2_prada'),
-  createEdge('f2_j_luxury', 'f2_rolex'),
-  createEdge('f2_j_luxury', 'f2_hermes'),
-  createEdge('f2_j_luxury', 'f2_cartier'),
+  createEdge('f2_j_luxury_main', 'f2_j_luxury_west'),
+  createEdge('f2_j_luxury_main', 'f2_j_luxury_east'),
 
-  // F2 ENTERTAINMENT BRANCHES
-  createEdge('f2_j_ent', 'f2_cinema'),
-  createEdge('f2_j_ent', 'f2_arcade'),
-  createEdge('f2_j_ent', 'f2_lego'),
-  createEdge('f2_cinema', 'f2_emer_3'),
+  createEdge('f2_j_luxury_west', 'f2_gucci'),
+  createEdge('f2_j_luxury_west', 'f2_prada'),
+  createEdge('f2_j_luxury_west', 'f2_hermes'),
+  createEdge('f2_j_luxury_east', 'f2_lv'),
+  createEdge('f2_j_luxury_east', 'f2_rolex'),
+  createEdge('f2_j_luxury_east', 'f2_cartier'),
 
-  // F2 DINING BRANCHES
-  createEdge('f2_j_food', 'f2_food'),
-  createEdge('f2_j_food', 'f2_starbucks'),
-  createEdge('f2_j_food', 'f2_shake'),
-  createEdge('f2_food', 'f2_emer_4'),
+  createEdge('f2_j_ent_main', 'f2_cinema'),
+  createEdge('f2_j_ent_main', 'f2_arcade'),
+  createEdge('f2_j_ent_main', 'f2_lego'),
 
-  // F2 SERVICE CONNECTIONS
-  createEdge('f2_atrium', 'f2_elev'),
-  createEdge('f2_atrium', 'f2_stairs'),
-  createEdge('f2_atrium', 'f2_restroom_2'),
+  createEdge('f2_j_food_main', 'f2_food'),
+  createEdge('f2_j_food_main', 'f2_starbucks'),
+  createEdge('f2_j_food_main', 'f2_shake'),
 
-  // VERTICAL CONNECTORS
+  createEdge('f2_j_services', 'f2_restroom_2'),
+
+  // VERTICAL
   createEdge('f1_elev', 'f2_elev', 'elevator'),
   createEdge('f1_stairs', 'f2_stairs', 'stairs'),
 ];

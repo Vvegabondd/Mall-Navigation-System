@@ -1,11 +1,11 @@
 import { useState, useMemo } from "react";
 import { mallGraph } from "@/lib/mall-data";
-import { findShortestPath } from "@/lib/dijkstra";
+import { findShortestPath, GraphNode } from "@/lib/dijkstra";
 import { MapCanvas } from "@/components/MapCanvas";
 import { NavigationSidebar } from "@/components/NavigationSidebar";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Layers, ChevronRight, CheckCircle2, Navigation2 } from "lucide-react";
+import { Layers, ChevronRight, CheckCircle2, Navigation2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -22,7 +22,6 @@ export default function Home() {
     return null;
   }, [startNode, endNode]);
 
-  // Filter graph for current floor view
   const floorGraph = useMemo(() => ({
     nodes: mallGraph.nodes.filter(n => n.floor === currentFloor),
     edges: mallGraph.edges.filter(e => {
@@ -34,10 +33,23 @@ export default function Home() {
 
   const steps = useMemo(() => {
     if (!pathResult) return [];
-    return pathResult.path.map((id) => mallGraph.nodes.find(n => n.id === id)).filter(Boolean);
+    return pathResult.path.map((id) => mallGraph.nodes.find(n => n.id === id)).filter(Boolean) as GraphNode[];
   }, [pathResult]);
 
   const currentStepNode = steps[currentStepIndex];
+
+  const getDirection = (from: GraphNode, to: GraphNode) => {
+    if (from.floor !== to.floor) {
+      return to.type === 'elevator' ? "Take the elevator" : "Take the stairs";
+    }
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      return dx > 0 ? "Head East" : "Head West";
+    } else {
+      return dy > 0 ? "Head South" : "Head North";
+    }
+  };
 
   const handleNextStep = () => {
     if (currentStepIndex < steps.length - 1) {
@@ -50,16 +62,26 @@ export default function Home() {
     }
   };
 
+  const handleAutoReroute = (newNodeId: string) => {
+    if (endNode) {
+      setStartNode(newNodeId);
+      setCurrentStepIndex(0);
+      const newNode = mallGraph.nodes.find(n => n.id === newNodeId);
+      if (newNode) setCurrentFloor(newNode.floor);
+    }
+  };
+
   const handleNodeClick = (nodeId: string) => {
-    if (!startNode) {
+    if (endNode && startNode) {
+      // If already navigating, clicking a node means "I am actually here" -> Reroute
+      handleAutoReroute(nodeId);
+    } else if (!startNode) {
       setStartNode(nodeId);
       setCurrentStepIndex(0);
-    }
-    else if (!endNode && nodeId !== startNode) {
+    } else if (!endNode && nodeId !== startNode) {
       setEndNode(nodeId);
       setCurrentStepIndex(0);
-    }
-    else { 
+    } else { 
       setStartNode(nodeId); 
       setEndNode(null); 
       setCurrentStepIndex(0);
@@ -99,25 +121,34 @@ export default function Home() {
                        exit={{ opacity: 0, x: 20 }}
                        className="bg-card/90 backdrop-blur border border-primary/20 p-4 rounded-xl shadow-2xl w-64"
                      >
-                       <div className="flex items-center gap-2 mb-3 text-primary">
-                         <Navigation2 className="h-4 w-4 fill-primary" />
-                         <span className="text-xs font-bold uppercase tracking-widest">Step-by-Step</span>
+                       <div className="flex items-center justify-between mb-3">
+                         <div className="flex items-center gap-2 text-primary">
+                           <Navigation2 className="h-4 w-4 fill-primary" />
+                           <span className="text-xs font-bold uppercase tracking-widest">Navigation</span>
+                         </div>
+                         <Button variant="ghost" size="icon" className="h-6 w-6 rounded-full hover:bg-primary/20" onClick={() => setStartNode(null)}>
+                            <RefreshCw className="h-3 w-3" />
+                         </Button>
                        </div>
                        
                        <div className="mb-4">
-                         <div className="text-[10px] text-muted-foreground uppercase mb-1">Current Location</div>
+                         <div className="text-[10px] text-muted-foreground uppercase mb-1">Current Position</div>
                          <div className="text-sm font-bold truncate">
                             {currentStepNode?.name}
                          </div>
-                         <div className="text-[10px] text-primary mt-0.5">Floor {currentStepNode?.floor}</div>
                        </div>
 
                        {currentStepIndex < steps.length - 1 ? (
                          <div className="space-y-3">
-                           <div className="p-2 bg-secondary/30 rounded border border-border/50">
-                             <div className="text-[10px] text-muted-foreground uppercase mb-1">Next Instruction</div>
-                             <div className="text-xs">
-                               Proceed towards <span className="text-primary font-bold">{steps[currentStepIndex + 1]?.name}</span>
+                           <div className="p-3 bg-primary/5 rounded-lg border border-primary/10">
+                             <div className="text-[10px] text-primary uppercase font-bold mb-1 flex items-center gap-1">
+                               <Compass className="h-3 w-3" /> Direction
+                             </div>
+                             <div className="text-xs font-medium text-foreground">
+                               {getDirection(steps[currentStepIndex], steps[currentStepIndex+1])}
+                             </div>
+                             <div className="text-[10px] text-muted-foreground mt-2">
+                               Next: {steps[currentStepIndex + 1]?.name}
                              </div>
                            </div>
                            <Button 
@@ -125,13 +156,14 @@ export default function Home() {
                              className="w-full bg-primary hover:bg-primary/80 text-primary-foreground font-bold"
                              onClick={handleNextStep}
                            >
-                             I'm Here <ChevronRight className="ml-2 h-4 w-4" />
+                             Confirm Arrival <ChevronRight className="ml-2 h-4 w-4" />
                            </Button>
+                           <p className="text-[9px] text-center text-muted-foreground">Or click any map node to auto-reroute from there</p>
                          </div>
                        ) : (
                          <div className="flex flex-col items-center py-2 text-green-400">
                            <CheckCircle2 className="h-8 w-8 mb-2" />
-                           <div className="text-sm font-bold">You've Arrived!</div>
+                           <div className="text-sm font-bold">Destination Reached</div>
                          </div>
                        )}
                      </motion.div>
@@ -151,7 +183,7 @@ export default function Home() {
                <div className="absolute top-4 left-4 z-10 pointer-events-none space-y-2">
                   <div className="bg-card/80 backdrop-blur px-3 py-1.5 rounded-full border border-white/10 text-xs font-mono text-muted-foreground shadow-lg flex items-center gap-2">
                     <Layers className="h-3 w-3 text-primary" />
-                    Floor {currentFloor} Display
+                    Floor {currentFloor}
                   </div>
                </div>
              </div>
