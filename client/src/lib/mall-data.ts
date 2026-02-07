@@ -43,8 +43,8 @@ const nodes: GraphNode[] = [
   createNode('f1_elev', 550, 410, 1, 'elevator', 'Central Elevator'),
   createNode('f1_stairs', 450, 410, 1, 'stairs', 'Grand Stairs'),
   createNode('f1_restroom_1', 800, 400, 1, 'restroom', 'Restrooms L1'),
-  createNode('f1_emer_1', 950, 700, 1, 'emergency_exit', 'Fire Exit A'),
-  createNode('f1_emer_2', 50, 50, 1, 'emergency_exit', 'Fire Exit B'),
+  createNode('f1_emer_1', 850, 700, 1, 'emergency_exit', 'Fire Exit A'),
+  createNode('f1_emer_2', 150, 100, 1, 'emergency_exit', 'Fire Exit B'),
 
   // FLOOR 2 - DETAILED JUNCTION NETWORK
   createNode('f2_atrium', 500, 400, 2, 'junction', 'Upper Atrium'),
@@ -74,8 +74,8 @@ const nodes: GraphNode[] = [
   createNode('f2_elev', 550, 410, 2, 'elevator', 'Central Elevator'),
   createNode('f2_stairs', 450, 410, 2, 'stairs', 'Grand Stairs'),
   createNode('f2_restroom_2', 500, 600, 2, 'restroom', 'Restrooms L2'),
-  createNode('f2_emer_3', 950, 50, 2, 'emergency_exit', 'Fire Exit C'),
-  createNode('f2_emer_4', 50, 750, 2, 'emergency_exit', 'Fire Exit D'),
+  createNode('f2_emer_3', 800, 150, 2, 'emergency_exit', 'Fire Exit C'),
+  createNode('f2_emer_4', 250, 550, 2, 'emergency_exit', 'Fire Exit D'),
 ];
 
 const createEdge = (source: string, target: string, type: GraphEdge['type'] = 'walking'): GraphEdge => {
@@ -155,6 +155,12 @@ const edges: GraphEdge[] = [
   createEdge('f2_j_food_main', 'f2_shake'),
 
   createEdge('f2_j_services', 'f2_restroom_2'),
+
+  createEdge('f2_atrium', 'f2_elev'),
+  createEdge('f2_atrium', 'f2_stairs'),
+
+  createEdge('f2_atrium', 'f2_emer_3'),
+  createEdge('f2_atrium', 'f2_emer_4'),
 
   // VERTICAL
   createEdge('f1_elev', 'f2_elev', 'elevator'),
