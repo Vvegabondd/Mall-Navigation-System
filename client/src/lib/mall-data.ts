@@ -130,6 +130,13 @@ const edges: GraphEdge[] = [
   createEdge('f1_atrium', 'f1_stairs'),
   createEdge('f1_atrium', 'f1_restroom_1'),
 
+  createEdge('f1_atrium', 'f1_emer_1'),
+  createEdge('f1_atrium', 'f1_emer_2'),
+  createEdge('f1_emer_1', 'f1_j_east_outer'),
+  createEdge('f1_emer_2', 'f1_j_west_outer'),
+
+  createEdge('f1_j_east_inner', 'f1_adidas'),
+
   // F2 SKELETON
   createEdge('f2_atrium', 'f2_j_luxury_main'),
   createEdge('f2_atrium', 'f2_j_ent_main'),
@@ -161,6 +168,14 @@ const edges: GraphEdge[] = [
 
   createEdge('f2_atrium', 'f2_emer_3'),
   createEdge('f2_atrium', 'f2_emer_4'),
+  createEdge('f2_atrium', 'f2_restroom_2'),
+  createEdge('f2_atrium', 'f2_j_food_main'),
+  createEdge('f2_atrium', 'f2_food'),
+  createEdge('f2_atrium', 'f2_j_ent_main'),
+  createEdge('f2_atrium', 'f2_lego'),
+  createEdge('f2_atrium', 'f2_lv'),
+
+  createEdge('f2_lv', 'f2_emer_3'),
 
   // VERTICAL
   createEdge('f1_elev', 'f2_elev', 'elevator'),
