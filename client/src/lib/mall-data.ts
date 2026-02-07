@@ -90,6 +90,8 @@ const edges: GraphEdge[] = [
   createEdge('f1_north_ent', 'f1_j_north_outer'),
   createEdge('f1_j_north_outer', 'f1_j_north_inner'),
   createEdge('f1_j_north_inner', 'f1_atrium'),
+  createEdge('f1_sony', 'f1_atrium'),
+  createEdge('f1_adidas', 'f1_atrium'),
   
   createEdge('f1_main_ent', 'f1_j_south_outer'),
   createEdge('f1_j_south_outer', 'f1_j_south_inner'),
@@ -134,8 +136,18 @@ const edges: GraphEdge[] = [
   createEdge('f1_atrium', 'f1_emer_2'),
   createEdge('f1_emer_1', 'f1_j_east_outer'),
   createEdge('f1_emer_2', 'f1_j_west_outer'),
+  createEdge('f1_samsung', 'f1_bose'),
 
   createEdge('f1_j_east_inner', 'f1_adidas'),
+  createEdge('f1_j_west_inner', 'f1_nike'),
+  createEdge('f1_j_west_inner', 'f1_sony'),
+  createEdge('f1_sony', 'f1_emer_2'),
+  createEdge('f1_adidas', 'f1_emer_1'),
+  createEdge('f1_adidas', 'f1_j_east_inner'),
+  createEdge('f1_j_east_inner', 'f1_restroom_1'),
+  createEdge('f1_j_west_inner', 'f1_nike'),
+  createEdge('f1_atrium', 'f1_j_west_inner'),
+  createEdge('f1_atrium', 'f1_j_east_inner'),
 
   // F2 SKELETON
   createEdge('f2_atrium', 'f2_j_luxury_main'),
@@ -176,6 +188,9 @@ const edges: GraphEdge[] = [
   createEdge('f2_atrium', 'f2_lv'),
 
   createEdge('f2_lv', 'f2_emer_3'),
+  createEdge('f2_cinema', 'f2_emer_3'),
+  createEdge('f2_food', 'f2_emer_4'),
+  createEdge('f2_starbucks', 'f2_emer_4'),
 
   // VERTICAL
   createEdge('f1_elev', 'f2_elev', 'elevator'),
