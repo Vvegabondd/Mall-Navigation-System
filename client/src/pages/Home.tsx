@@ -5,7 +5,7 @@ import { MapCanvas } from "@/components/MapCanvas";
 import { NavigationSidebar } from "@/components/NavigationSidebar";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Layers, ChevronRight, CheckCircle2, Navigation2, RefreshCw } from "lucide-react";
+import { Layers, ChevronRight, CheckCircle2, Navigation2, RefreshCw, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 
