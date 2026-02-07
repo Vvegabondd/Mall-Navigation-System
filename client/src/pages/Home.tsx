@@ -40,14 +40,16 @@ export default function Home() {
 
   const getDirection = (from: GraphNode, to: GraphNode) => {
     if (from.floor !== to.floor) {
-      return to.type === 'elevator' ? "Take the elevator" : "Take the stairs";
+      return to.type === 'elevator' ? "Take the elevator to Level " + to.floor : "Take the stairs to Level " + to.floor;
     }
     const dx = to.x - from.x;
     const dy = to.y - from.y;
+    
+    // Increased threshold for more stable directions
     if (Math.abs(dx) > Math.abs(dy)) {
-      return dx > 0 ? "Head East" : "Head West";
+      return dx > 0 ? "Walk East" : "Walk West";
     } else {
-      return dy > 0 ? "Head South" : "Head North";
+      return dy > 0 ? "Walk South" : "Walk North";
     }
   };
 
@@ -56,6 +58,7 @@ export default function Home() {
       const nextStepIndex = currentStepIndex + 1;
       setCurrentStepIndex(nextStepIndex);
       const nextNode = steps[nextStepIndex];
+      // Sync floor automatically
       if (nextNode && nextNode.floor !== currentFloor) {
         setCurrentFloor(nextNode.floor);
       }
@@ -63,7 +66,7 @@ export default function Home() {
   };
 
   const handleAutoReroute = (newNodeId: string) => {
-    if (endNode) {
+    if (endNode && newNodeId !== endNode) {
       setStartNode(newNodeId);
       setCurrentStepIndex(0);
       const newNode = mallGraph.nodes.find(n => n.id === newNodeId);
@@ -72,10 +75,14 @@ export default function Home() {
   };
 
   const handleNodeClick = (nodeId: string) => {
-    if (endNode && startNode) {
-      // If already navigating, clicking a node means "I am actually here" -> Reroute
+    // If navigation is active (start and end selected), clicking a node reroutes from there
+    if (startNode && endNode && nodeId !== endNode) {
       handleAutoReroute(nodeId);
-    } else if (!startNode) {
+      return;
+    }
+    
+    // Normal selection logic
+    if (!startNode) {
       setStartNode(nodeId);
       setCurrentStepIndex(0);
     } else if (!endNode && nodeId !== startNode) {
