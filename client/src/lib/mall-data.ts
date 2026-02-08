@@ -6,9 +6,9 @@ const createNode = (id: string, x: number, y: number, floor: number, type: Graph
 
 const nodes: GraphNode[] = [
   // FLOOR 1 - DETAILED JUNCTION NETWORK
-  createNode('f1_j_north_outer', 500, 50, 1, 'junction', 'North Perimeter'),
+  createNode('f1_j_north_outer', 500, 50, 1, 'junction', 'North Entrance'),
   createNode('f1_j_north_inner', 500, 150, 1, 'junction', 'North Hallway'),
-  createNode('f1_j_south_outer', 500, 750, 1, 'junction', 'South Perimeter'),
+  createNode('f1_j_south_outer', 500, 750, 1, 'junction', 'South Entrance'),
   createNode('f1_j_south_inner', 500, 650, 1, 'junction', 'South Hallway'),
   createNode('f1_j_west_outer', 50, 400, 1, 'junction', 'West Perimeter'),
   createNode('f1_j_west_inner', 250, 400, 1, 'junction', 'West Hallway'),
@@ -26,20 +26,18 @@ const nodes: GraphNode[] = [
   createNode('f1_apple', 350, 150, 1, 'store', 'Apple Store'),
   createNode('f1_samsung', 650, 150, 1, 'store', 'Samsung'),
   createNode('f1_microsoft', 250, 150, 1, 'store', 'Microsoft'),
-  createNode('f1_sony', 350, 250, 1, 'store', 'Sony'),
-  createNode('f1_bose', 650, 250, 1, 'store', 'Bose'),
+  createNode('f1_sony', 340, 260, 1, 'store', 'Sony'),
+  createNode('f1_bose', 650, 260, 1, 'store', 'Bose'),
   createNode('f1_dell', 750, 150, 1, 'store', 'Dell'),
 
   createNode('f1_zara', 350, 650, 1, 'store', 'Zara'),
   createNode('f1_hm', 650, 650, 1, 'store', 'H&M'),
-  createNode('f1_nike', 350, 550, 1, 'store', 'Nike'),
-  createNode('f1_adidas', 650, 550, 1, 'store', 'Adidas'),
+  createNode('f1_nike', 350, 560, 1, 'store', 'Nike'),
+  createNode('f1_adidas', 690, 570, 1, 'store', 'Adidas'),
   createNode('f1_uniglo', 250, 650, 1, 'store', 'Uniqlo'),
   createNode('f1_gap', 750, 650, 1, 'store', 'Gap'),
 
   // FLOOR 1 - ENTRANCES & SERVICES
-  createNode('f1_north_ent', 500, 50, 1, 'entrance', 'North Entrance'),
-  createNode('f1_main_ent', 500, 750, 1, 'entrance', 'Main Entrance'),
   createNode('f1_elev', 550, 410, 1, 'elevator', 'Central Elevator'),
   createNode('f1_stairs', 450, 410, 1, 'stairs', 'Grand Stairs'),
   createNode('f1_restroom_1', 800, 400, 1, 'restroom', 'Restrooms L1'),
@@ -56,7 +54,7 @@ const nodes: GraphNode[] = [
   createNode('f2_j_services', 500, 550, 2, 'junction', 'Service Corridor'),
 
   // FLOOR 2 - STORES
-  createNode('f2_gucci', 300, 250, 2, 'store', 'Gucci'),
+  createNode('f2_gucci', 290, 250, 2, 'store', 'Gucci'),
   createNode('f2_lv', 700, 250, 2, 'store', 'Louis Vuitton'),
   createNode('f2_prada', 300, 150, 2, 'store', 'Prada'),
   createNode('f2_rolex', 700, 150, 2, 'store', 'Rolex'),
@@ -191,6 +189,7 @@ const edges: GraphEdge[] = [
   createEdge('f2_cinema', 'f2_emer_3'),
   createEdge('f2_food', 'f2_emer_4'),
   createEdge('f2_starbucks', 'f2_emer_4'),
+  createEdge('f1_j_east_inner', 'fe_j_east_outer'),
 
   // VERTICAL
   createEdge('f1_elev', 'f2_elev', 'elevator'),

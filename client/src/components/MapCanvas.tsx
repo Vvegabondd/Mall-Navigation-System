@@ -107,6 +107,7 @@ export function MapCanvas({ graph, pathResult, onNodeClick, startNodeId, endNode
                 )}
 
                 {(node.type === 'elevator' || node.type === 'stairs' || node.type === 'restroom') && (
+                  <>
                    <g transform={`translate(${node.x - 12}, ${node.y - 12})`}>
                       <circle r="15" cx="12" cy="12" className={cn("fill-blue-500/10 stroke-blue-500/50 transition-colors group-hover:stroke-blue-400", isSelected && "stroke-primary fill-primary/10")} />
                       <div className="flex items-center justify-center w-full h-full">
@@ -115,14 +116,31 @@ export function MapCanvas({ graph, pathResult, onNodeClick, startNodeId, endNode
                         {node.type === 'restroom' && <Compass className="text-blue-400 w-4 h-4 translate-x-2.5 translate-y-2.5" />}
                       </div>
                    </g>
+                   <text
+      x={node.x}
+      y={node.y + 28}
+      textAnchor="middle"
+      className="text-[8px] fill-slate-300 font-semibold select-none pointer-events-none"
+    ></text> {node.name}
+                  </>
+                   
                 )}
 
                 {(node.type === 'junction' || node.type === 'entrance') && (
-                  <circle cx={node.x} cy={node.y} r={isSelected || isActiveStep ? 8 : 5}
+                  <><circle cx={node.x} cy={node.y} r={isSelected || isActiveStep ? 8 : 5}
                     className={cn("transition-all duration-300", 
                       isSelected || isActiveStep ? "fill-primary neon-glow" : "fill-slate-700 group-hover:fill-slate-500", 
                       isPathNode && !isSelected && "fill-primary/50")}
                   />
+                  <text
+      x={node.x}
+      y={node.y - 12}
+      textAnchor="middle"
+      className="text-[8px] fill-slate-400 font-medium select-none pointer-events-none"
+    >
+      {node.name}
+    </text>
+                  </>
                 )}
                 
                 {(isSelected || isActiveStep) && (
