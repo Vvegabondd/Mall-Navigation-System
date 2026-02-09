@@ -58,4 +58,3 @@ The application will be available at `http://localhost:5000` (or the port specif
 - `client/src/index.css`: The global design system and Tailwind theme.
 
 ---
-Built with craft by Replit Agent.
